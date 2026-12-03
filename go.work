@@ -2,10 +2,10 @@ go 1.27
 
 use (
 	.
-	./redisstore
-	./metrics
 	./examples/basic
 	./examples/multitier
-	./examples/redis
 	./examples/prometheus
+	./examples/redis
+	./metrics
+	./redisstore
 )
