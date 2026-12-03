@@ -34,8 +34,8 @@ const deleteBatch = 1000
 func deleteMatching(ctx context.Context, c *redis.Client, pattern string) error {
 	iter := c.Scan(ctx, 0, pattern, deleteBatch).Iterator()
 	pipe := c.Pipeline()
-	for iter.Next(ctx) {
-		pipe.Unlink(ctx, iter.Val())
+	for key := range iter.Vals(ctx) {
+		pipe.Unlink(ctx, key)
 		if pipe.Len() >= deleteBatch {
 			if _, err := pipe.Exec(ctx); err != nil {
 				return err
